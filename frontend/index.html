@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Flipkart Mini Store</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; }
+    .card { border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 6px; }
+    button { padding: 6px 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Flipkart Mini Store</h1>
+  <h2>Products</h2>
+  <div id="products"></div>
+
+  <h2>Cart (<span id="cart-count">0</span>)</h2>
+  <button onclick="placeOrder()">Place Order</button>
+  <p id="status"></p>
+
+  <script>
+    const API = "http://localhost:5000";
+
+    async function loadProducts() {
+      const res = await fetch(`${API}/api/products`);
+      const data = await res.json();
+      document.getElementById("products").innerHTML = data
+        .map(p => `<div class="card"><b>${p.name}</b> — ₹${p.price} <button onclick="addToCart(${p.id})">Add</button></div>`)
+        .join("");
+    }
+
+    async function addToCart(productId) {
+      const res = await fetch(`${API}/api/cart`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ productId })
+      });
+      const data = await res.json();
+      document.getElementById("cart-count").innerText = data.cart.length;
+    }
+
+    async function placeOrder() {
+      const res = await fetch(`${API}/api/orders`, { method: "POST" });
+      const data = await res.json();
+      document.getElementById("status").innerText = data.message || data.error;
+      document.getElementById("cart-count").innerText = 0;
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>

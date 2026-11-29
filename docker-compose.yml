@@ -1,0 +1,19 @@
+﻿services:
+  backend:
+    build: ./backend
+    container_name: flipkart-backend
+    ports:
+      - "5000:5000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build: ./frontend
+    container_name: flipkart-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
