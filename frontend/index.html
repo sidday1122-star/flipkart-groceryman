@@ -1,10 +1,10 @@
-﻿@'
+﻿$htmlContent = @'
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flipkart — Online Shopping Site for Mobiles, Electronics, Shoes & More</title>
+  <title>Flipkart — Online Shopping Site (Demo Store)</title>
   <style>
     :root {
       --fk-blue: #2874f0;
@@ -32,7 +32,7 @@
       min-height: 100vh;
     }
 
-    /* Top Flipkart Header */
+    /* Header */
     .fk-header {
       background-color: var(--fk-blue);
       position: sticky;
@@ -47,14 +47,13 @@
       padding: 10px 16px;
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
     .fk-brand {
       display: flex;
       flex-direction: column;
-      text-decoration: none;
       color: var(--fk-white);
       line-height: 1.1;
       cursor: pointer;
@@ -80,8 +79,8 @@
 
     .fk-search-wrap {
       flex: 1;
-      min-width: 240px;
-      max-width: 560px;
+      min-width: 220px;
+      max-width: 520px;
       position: relative;
       display: flex;
       align-items: center;
@@ -92,11 +91,9 @@
       height: 38px;
       border: none;
       border-radius: 2px;
-      padding: 0 42px 0 14px;
+      padding: 0 40px 0 14px;
       font-size: 14px;
-      color: var(--fk-text);
       background: var(--fk-white);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
       outline: none;
     }
 
@@ -105,27 +102,41 @@
       right: 10px;
       background: transparent;
       border: none;
-      color: var(--fk-blue);
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 16px;
       cursor: pointer;
     }
 
     .fk-header-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       margin-left: auto;
+      flex-wrap: wrap;
     }
 
-    .fk-api-badge {
-      background: rgba(255, 255, 255, 0.16);
+    .fk-nav-btn {
+      background: rgba(255, 255, 255, 0.15);
       color: var(--fk-white);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 5px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 2px;
-      font-size: 12px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
+    }
+
+    .fk-nav-btn.white {
+      background: var(--fk-white);
+      color: var(--fk-blue);
+      border: none;
+      font-weight: 700;
+    }
+
+    .fk-nav-btn.admin-btn {
+      background: var(--fk-yellow);
+      color: #111;
+      border: none;
+      font-weight: 700;
     }
 
     .fk-cart-btn {
@@ -133,30 +144,27 @@
       color: var(--fk-blue);
       border: none;
       border-radius: 2px;
-      padding: 8px 16px;
+      padding: 7px 14px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+      gap: 6px;
     }
 
     .fk-cart-count {
       background: var(--fk-orange);
       color: var(--fk-white);
       font-size: 12px;
-      font-weight: 700;
       padding: 1px 7px;
       border-radius: 10px;
     }
 
-    /* Category Strip */
+    /* Categories */
     .fk-categories {
       background: var(--fk-white);
       border-bottom: 1px solid var(--fk-border);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
     }
 
     .fk-categories-inner {
@@ -173,14 +181,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       cursor: pointer;
       font-size: 13px;
       font-weight: 600;
-      color: var(--fk-text);
-      white-space: nowrap;
       padding-bottom: 4px;
       border-bottom: 2px solid transparent;
+      white-space: nowrap;
     }
 
     .fk-cat-item.active,
@@ -190,52 +197,48 @@
     }
 
     .fk-cat-icon {
-      font-size: 22px;
+      font-size: 20px;
     }
 
-    /* Main Container */
+    /* Main */
     .fk-main {
       max-width: 1280px;
       margin: 14px auto 40px;
       padding: 0 16px;
     }
 
-    /* Hero Banner */
     .fk-banner {
-      background: linear-gradient(90deg, #1a56db 0%, #2874f0 55%, #4f93ff 100%);
+      background: linear-gradient(90deg, #1a56db 0%, #2874f0 60%, #4f93ff 100%);
       color: var(--fk-white);
       border-radius: 2px;
-      padding: 22px 28px;
+      padding: 20px 24px;
       margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     }
 
     .fk-banner h1 {
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 6px;
+      font-size: 22px;
+      margin-bottom: 4px;
     }
 
     .fk-banner p {
-      font-size: 14px;
+      font-size: 13px;
       opacity: 0.95;
     }
 
     .fk-banner-tag {
       background: var(--fk-yellow);
-      color: var(--fk-text);
+      color: #111;
       font-weight: 800;
-      font-size: 13px;
-      padding: 8px 14px;
+      font-size: 12px;
+      padding: 7px 12px;
       border-radius: 2px;
     }
 
-    /* Products Section */
     .fk-section {
       background: var(--fk-white);
       border-radius: 2px;
@@ -249,19 +252,9 @@
       align-items: center;
       border-bottom: 1px solid var(--fk-border);
       padding-bottom: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .fk-section-title {
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .fk-status-note {
-      font-size: 12px;
-      color: var(--fk-muted);
+      gap: 8px;
     }
 
     .fk-grid {
@@ -273,41 +266,53 @@
     .fk-card {
       border: 1px solid #ececec;
       border-radius: 2px;
-      padding: 16px;
+      padding: 14px;
       background: var(--fk-white);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
     }
 
     .fk-card:hover {
-      transform: translateY(-2px);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
     }
 
+    .fk-del-prod {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #ffebee;
+      color: #c62828;
+      border: 1px solid #ef9a9a;
+      border-radius: 2px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .fk-card-img {
-      height: 150px;
+      height: 140px;
       background: #f8f9fb;
       border-radius: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 56px;
-      margin-bottom: 12px;
+      font-size: 54px;
+      margin-bottom: 10px;
     }
 
     .fk-card-title {
       font-size: 15px;
       font-weight: 600;
       margin-bottom: 6px;
-      color: var(--fk-text);
     }
 
     .fk-rating-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 8px;
       font-size: 12px;
     }
@@ -320,22 +325,16 @@
       border-radius: 3px;
     }
 
-    .fk-rating-count {
-      color: var(--fk-muted);
-      font-weight: 500;
-    }
-
     .fk-price-row {
       display: flex;
       align-items: baseline;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .fk-price {
       font-size: 18px;
       font-weight: 700;
-      color: var(--fk-text);
     }
 
     .fk-mrp {
@@ -352,7 +351,7 @@
 
     .fk-add-btn {
       width: 100%;
-      padding: 10px 12px;
+      padding: 10px;
       border: none;
       border-radius: 2px;
       background: var(--fk-blue);
@@ -360,11 +359,101 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
 
     .fk-add-btn:hover {
       background: var(--fk-blue-dark);
+    }
+
+    /* Modals & Drawers */
+    .fk-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 250;
+      padding: 16px;
+    }
+
+    .fk-backdrop.open {
+      display: flex;
+    }
+
+    .fk-modal {
+      background: var(--fk-white);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fk-modal-head {
+      background: var(--fk-blue);
+      color: var(--fk-white);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .fk-modal-body {
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .fk-field {
+      margin-bottom: 12px;
+    }
+
+    .fk-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 4px;
+    }
+
+    .fk-field input,
+    .fk-field select,
+    .fk-field textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #ccc;
+      border-radius: 2px;
+      font-size: 14px;
+    }
+
+    .fk-primary-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 2px;
+      background: var(--fk-orange);
+      color: var(--fk-white);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .fk-secondary-btn {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid var(--fk-blue);
+      border-radius: 2px;
+      background: var(--fk-white);
+      color: var(--fk-blue);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
     }
 
     /* Cart Drawer */
@@ -383,32 +472,11 @@
 
     .fk-drawer {
       width: 100%;
-      max-width: 390px;
+      max-width: 420px;
       background: var(--fk-white);
       height: 100%;
       display: flex;
       flex-direction: column;
-      box-shadow: -4px 0 18px rgba(0, 0, 0, 0.2);
-    }
-
-    .fk-drawer-head {
-      background: var(--fk-blue);
-      color: var(--fk-white);
-      padding: 16px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-      font-size: 16px;
-    }
-
-    .fk-close-btn {
-      background: transparent;
-      border: none;
-      color: var(--fk-white);
-      font-size: 22px;
-      cursor: pointer;
-      line-height: 1;
     }
 
     .fk-drawer-body {
@@ -422,62 +490,80 @@
       justify-content: space-between;
       align-items: center;
       padding: 10px 0;
-      border-bottom: 1px solid #efefef;
-      gap: 10px;
+      border-bottom: 1px solid #eee;
+      gap: 8px;
     }
 
-    .fk-cart-item-name {
-      font-size: 14px;
-      font-weight: 600;
+    .fk-qty-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .fk-cart-item-price {
-      font-size: 13px;
-      color: var(--fk-muted);
-      margin-top: 2px;
-    }
-
-    .fk-remove-btn {
-      background: #fff3f0;
-      color: #d9381e;
-      border: 1px solid #f7c5bc;
-      padding: 4px 8px;
-      border-radius: 2px;
-      font-size: 12px;
+    .fk-qty-btn {
+      width: 24px;
+      height: 24px;
+      border: 1px solid #ccc;
+      background: #f8f8f8;
+      border-radius: 50%;
       cursor: pointer;
+      font-weight: 700;
     }
 
-    .fk-drawer-foot {
-      border-top: 1px solid var(--fk-border);
-      padding: 16px;
-      background: #fafafa;
+    .fk-price-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      padding: 12px;
+      border-radius: 2px;
+      margin-top: 14px;
+      font-size: 13px;
     }
 
-    .fk-total-row {
+    .fk-price-line {
       display: flex;
       justify-content: space-between;
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
     }
 
-    .fk-order-btn {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 2px;
-      background: var(--fk-orange);
-      color: var(--fk-white);
+    .fk-price-line.total {
+      border-top: 1px dashed #ccc;
+      padding-top: 8px;
+      margin-top: 6px;
       font-size: 15px;
       font-weight: 700;
-      cursor: pointer;
     }
 
-    .fk-order-btn:hover {
-      filter: brightness(0.95);
+    .fk-demo-note {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      color: #6d4c00;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 2px;
+      margin-bottom: 10px;
     }
 
-    /* Toast */
+    /* Invoice */
+    .fk-invoice-box {
+      border: 1px solid #ddd;
+      padding: 14px;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .fk-invoice-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+    }
+
+    .fk-invoice-table th,
+    .fk-invoice-table td {
+      border-bottom: 1px solid #eee;
+      padding: 6px 4px;
+      text-align: left;
+    }
+
     .fk-toast {
       position: fixed;
       bottom: 20px;
@@ -488,18 +574,25 @@
       padding: 10px 18px;
       border-radius: 2px;
       font-size: 14px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       display: none;
-      z-index: 300;
+      z-index: 400;
     }
 
     .fk-toast.show {
       display: block;
     }
 
+    .fk-close-btn {
+      background: transparent;
+      border: none;
+      color: var(--fk-white);
+      font-size: 22px;
+      cursor: pointer;
+    }
+
     .fk-empty {
       text-align: center;
-      padding: 36px 12px;
+      padding: 32px 12px;
       color: var(--fk-muted);
     }
   </style>
@@ -513,20 +606,19 @@
       </div>
 
       <div class="fk-search-wrap">
-        <input
-          id="searchInput"
-          class="fk-search-input"
-          type="text"
-          placeholder="Search for products, brands and more"
-          oninput="renderProducts()"
-        />
-        <button class="fk-search-btn" onclick="renderProducts()" aria-label="Search">🔍</button>
+        <input id="searchInput" class="fk-search-input" type="text" placeholder="Search for products, brands and more" oninput="renderProducts()" />
+        <button class="fk-search-btn" onclick="renderProducts()">🔍</button>
       </div>
 
       <div class="fk-header-actions">
-        <button class="fk-api-badge" onclick="configureApiUrl()" title="Set Backend API URL">
-          API: <span id="apiHostLabel">localhost:5000</span>
-        </button>
+        <!-- Customer Login / Profile -->
+        <button id="loginBtn" class="fk-nav-btn white" onclick="openModal('loginModal')">Login</button>
+        <button id="ordersBtn" class="fk-nav-btn" onclick="openOrdersModal()">My Orders</button>
+
+        <!-- Admin Only Add Product Button (Hidden for regular customers) -->
+        <button id="addProductNavBtn" class="fk-nav-btn admin-btn" style="display:none;" onclick="openModal('addProductModal')">+ Add Product</button>
+        <button id="adminToggleBtn" class="fk-nav-btn" onclick="handleAdminAccess()">Seller Mode</button>
+
         <button class="fk-cart-btn" onclick="openCart()">
           <span>🛒 Cart</span>
           <span class="fk-cart-count" id="cartCount">0</span>
@@ -536,22 +628,21 @@
   </header>
 
   <nav class="fk-categories">
-    <div class="fk-categories-inner" id="categoryStrip">
+    <div class="fk-categories-inner">
       <div class="fk-cat-item active" data-cat="All" onclick="selectCategory('All', this)">
-        <span class="fk-cat-icon">🛍️</span>
-        <span>All Deals</span>
+        <span class="fk-cat-icon">🛍️</span><span>All Deals</span>
       </div>
       <div class="fk-cat-item" data-cat="Electronics" onclick="selectCategory('Electronics', this)">
-        <span class="fk-cat-icon">🎧</span>
-        <span>Electronics</span>
+        <span class="fk-cat-icon">🎧</span><span>Electronics</span>
       </div>
       <div class="fk-cat-item" data-cat="Fashion" onclick="selectCategory('Fashion', this)">
-        <span class="fk-cat-icon">👟</span>
-        <span>Fashion</span>
+        <span class="fk-cat-icon">👟</span><span>Fashion</span>
       </div>
       <div class="fk-cat-item" data-cat="Wearables" onclick="selectCategory('Wearables', this)">
-        <span class="fk-cat-icon">⌚</span>
-        <span>Wearables</span>
+        <span class="fk-cat-icon">⌚</span><span>Wearables</span>
+      </div>
+      <div class="fk-cat-item" data-cat="Grocery" onclick="selectCategory('Grocery', this)">
+        <span class="fk-cat-icon">🛒</span><span>Grocery</span>
       </div>
     </div>
   </nav>
@@ -559,69 +650,141 @@
   <main class="fk-main">
     <section class="fk-banner">
       <div>
-        <h1>Big Billion Deals Are Live</h1>
-        <p>Fast delivery, top ratings, and instant cart &amp; order checkout powered by your Node.js API.</p>
+        <h1>Big Billion Demo Store</h1>
+        <p>Browse products, login as a customer, and experience Flipkart checkout &amp; GST billing — 100% free demo (no real money).</p>
       </div>
-      <div class="fk-banner-tag">UP TO 40% OFF</div>
+      <div class="fk-banner-tag">DEMO BILLING MODE</div>
     </section>
 
     <section class="fk-section">
       <div class="fk-section-head">
-        <h2 class="fk-section-title" id="sectionHeading">Top Picks For You</h2>
-        <span class="fk-status-note" id="connectionStatus">Connecting to backend...</span>
+        <h2 id="sectionHeading">Top Picks For You</h2>
+        <span id="roleBadge" style="font-size:12px;color:#555;">Customer View</span>
       </div>
       <div class="fk-grid" id="productGrid"></div>
     </section>
   </main>
 
-  <!-- Cart Slide-Over Drawer -->
-  <div class="fk-drawer-backdrop" id="cartDrawer" onclick="closeCartOnBackdrop(event)">
+  <!-- Cart & Demo Checkout Drawer -->
+  <div class="fk-drawer-backdrop" id="cartDrawer" onclick="if(event.target.id==='cartDrawer') closeCart()">
     <div class="fk-drawer">
-      <div class="fk-drawer-head">
+      <div class="fk-modal-head">
         <span>My Cart (<span id="drawerCount">0</span>)</span>
         <button class="fk-close-btn" onclick="closeCart()">×</button>
       </div>
-      <div class="fk-drawer-body" id="cartItemsContainer"></div>
-      <div class="fk-drawer-foot">
-        <div class="fk-total-row">
-          <span>Total Amount</span>
-          <span id="cartTotal">₹0</span>
-        </div>
-        <button class="fk-order-btn" onclick="placeOrder()">Place Order</button>
+      <div class="fk-drawer-body" id="cartDrawerBody"></div>
+    </div>
+  </div>
+
+  <!-- Customer Login Modal -->
+  <div class="fk-backdrop" id="loginModal" onclick="if(event.target.id==='loginModal') closeModal('loginModal')">
+    <div class="fk-modal">
+      <div class="fk-modal-head">
+        <span>Customer Login</span>
+        <button class="fk-close-btn" onclick="closeModal('loginModal')">×</button>
       </div>
+      <div class="fk-modal-body">
+        <div class="fk-demo-note">Get access to your Orders, Wishlist and Demo Checkout.</div>
+        <div class="fk-field">
+          <label>Your Full Name</label>
+          <input id="custNameInput" type="text" placeholder="e.g. Rahul Sharma" />
+        </div>
+        <div class="fk-field">
+          <label>Email or Mobile Number</label>
+          <input id="custContactInput" type="text" placeholder="e.g. rahul@example.com or 9876543210" />
+        </div>
+        <button class="fk-primary-btn" onclick="submitCustomerLogin()">Continue</button>
+        <button id="logoutCustBtn" class="fk-secondary-btn" style="display:none;" onclick="logoutCustomer()">Logout Current Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin-Only Add Product Modal -->
+  <div class="fk-backdrop" id="addProductModal" onclick="if(event.target.id==='addProductModal') closeModal('addProductModal')">
+    <div class="fk-modal">
+      <div class="fk-modal-head">
+        <span>Admin — Add New Product</span>
+        <button class="fk-close-btn" onclick="closeModal('addProductModal')">×</button>
+      </div>
+      <div class="fk-modal-body">
+        <div class="fk-field">
+          <label>Product Name</label>
+          <input id="newProdName" type="text" placeholder="e.g. Bluetooth Speaker" />
+        </div>
+        <div class="fk-field">
+          <label>Category</label>
+          <select id="newProdCat">
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Wearables">Wearables</option>
+            <option value="Grocery">Grocery</option>
+          </select>
+        </div>
+        <div class="fk-field">
+          <label>Selling Price (₹)</label>
+          <input id="newProdPrice" type="number" placeholder="e.g. 1299" />
+        </div>
+        <div class="fk-field">
+          <label>Original MRP (₹)</label>
+          <input id="newProdMrp" type="number" placeholder="e.g. 1999" />
+        </div>
+        <div class="fk-field">
+          <label>Product Emoji / Icon</label>
+          <input id="newProdIcon" type="text" placeholder="e.g. 🔊 or 🎒 or 🍫" value="📦" />
+        </div>
+        <button class="fk-primary-btn" onclick="saveNewProduct()">Publish Product to Store</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tax Invoice / Bill Modal -->
+  <div class="fk-backdrop" id="invoiceModal" onclick="if(event.target.id==='invoiceModal') closeModal('invoiceModal')">
+    <div class="fk-modal" style="max-width:540px;">
+      <div class="fk-modal-head">
+        <span>Order Confirmed &amp; Tax Invoice</span>
+        <button class="fk-close-btn" onclick="closeModal('invoiceModal')">×</button>
+      </div>
+      <div class="fk-modal-body" id="invoiceModalBody"></div>
+    </div>
+  </div>
+
+  <!-- My Orders Modal -->
+  <div class="fk-backdrop" id="ordersModal" onclick="if(event.target.id==='ordersModal') closeModal('ordersModal')">
+    <div class="fk-modal" style="max-width:540px;">
+      <div class="fk-modal-head">
+        <span>My Demo Orders</span>
+        <button class="fk-close-btn" onclick="closeModal('ordersModal')">×</button>
+      </div>
+      <div class="fk-modal-body" id="ordersModalBody"></div>
     </div>
   </div>
 
   <div class="fk-toast" id="toastBox"></div>
 
   <script>
-    const DEFAULT_API = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
-      ? "http://localhost:5000"
-      : (localStorage.getItem("FLIPKART_API_URL") || "http://localhost:5000");
+    // Admin PIN (Only you know this PIN to add/remove products)
+    const ADMIN_PIN = "admin123";
 
-    let API_URL = localStorage.getItem("FLIPKART_API_URL") || DEFAULT_API;
-    let allProducts = [];
-    let cartItems = [];
+    // Default Store Catalog (You can also edit this list in GitHub anytime so all visitors see new products)
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: "Wireless Earbuds", category: "Electronics", price: 1499, mrp: 2499, icon: "🎧", rating: "4.4", reviews: "12,480" },
+      { id: 2, name: "Running Shoes", category: "Fashion", price: 2499, mrp: 3999, icon: "👟", rating: "4.3", reviews: "8,910" },
+      { id: 3, name: "Smart Watch", category: "Wearables", price: 3999, mrp: 5999, icon: "⌚", rating: "4.5", reviews: "19,320" },
+      { id: 4, name: "Organic Almonds (500g)", category: "Grocery", price: 449, mrp: 650, icon: "🥜", rating: "4.6", reviews: "5,410" }
+    ];
+
+    let products = JSON.parse(localStorage.getItem("FK_STORE_PRODUCTS") || "null") || [...DEFAULT_PRODUCTS];
+    let cart = JSON.parse(localStorage.getItem("FK_STORE_CART") || "[]");
+    let orders = JSON.parse(localStorage.getItem("FK_STORE_ORDERS") || "[]");
+    let currentUser = JSON.parse(localStorage.getItem("FK_STORE_USER") || "null");
+    let isAdmin = sessionStorage.getItem("FK_IS_ADMIN") === "true";
     let selectedCategory = "All";
 
-    const UI_META = {
-      1: { category: "Electronics", icon: "🎧", rating: "4.4", reviews: "12,480", mrp: 2499, off: "40% off" },
-      2: { category: "Fashion", icon: "👟", rating: "4.3", reviews: "8,910", mrp: 3999, off: "37% off" },
-      3: { category: "Wearables", icon: "⌚", rating: "4.5", reviews: "19,320", mrp: 5999, off: "33% off" }
-    };
-
-    function updateApiLabel() {
-      document.getElementById("apiHostLabel").textContent = API_URL.replace(/^https?:\/\//, "");
-    }
-
-    function configureApiUrl() {
-      const nextUrl = prompt("Enter Backend API Base URL (e.g. http://<EC2-IP>:5000):", API_URL);
-      if (!nextUrl) return;
-      API_URL = nextUrl.trim().replace(/\/+$/, "");
-      localStorage.setItem("FLIPKART_API_URL", API_URL);
-      updateApiLabel();
-      showToast("Backend URL updated");
-      initApp();
+    function saveState() {
+      localStorage.setItem("FK_STORE_PRODUCTS", JSON.stringify(products));
+      localStorage.setItem("FK_STORE_CART", JSON.stringify(cart));
+      localStorage.setItem("FK_STORE_ORDERS", JSON.stringify(orders));
+      localStorage.setItem("FK_STORE_USER", JSON.stringify(currentUser));
     }
 
     function showToast(msg) {
@@ -632,9 +795,119 @@
       window.__toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
     }
 
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function updateHeaderUI() {
+      const loginBtn = document.getElementById("loginBtn");
+      const logoutBtn = document.getElementById("logoutCustBtn");
+      if (currentUser) {
+        loginBtn.textContent = `Hi, ${currentUser.name.split(" ")[0]}`;
+        logoutBtn.style.display = "block";
+      } else {
+        loginBtn.textContent = "Login";
+        logoutBtn.style.display = "none";
+      }
+
+      document.getElementById("addProductNavBtn").style.display = isAdmin ? "inline-block" : "none";
+      document.getElementById("adminToggleBtn").textContent = isAdmin ? "Exit Seller" : "Seller Mode";
+      document.getElementById("roleBadge").textContent = isAdmin ? "Seller / Admin Mode Active" : "Customer View";
+    }
+
+    /* Customer Auth */
+    function submitCustomerLogin() {
+      const name = document.getElementById("custNameInput").value.trim();
+      const contact = document.getElementById("custContactInput").value.trim();
+      if (!name || !contact) {
+        showToast("Please enter both name and email/mobile");
+        return;
+      }
+      currentUser = { name, contact };
+      saveState();
+      updateHeaderUI();
+      closeModal("loginModal");
+      showToast(`Welcome, ${name}!`);
+    }
+
+    function logoutCustomer() {
+      currentUser = null;
+      saveState();
+      updateHeaderUI();
+      closeModal("loginModal");
+      showToast("Logged out");
+    }
+
+    /* Admin Access (Only You Can Unlock Add Product) */
+    function handleAdminAccess() {
+      if (isAdmin) {
+        isAdmin = false;
+        sessionStorage.removeItem("FK_IS_ADMIN");
+        updateHeaderUI();
+        renderProducts();
+        showToast("Exited Seller Mode");
+        return;
+      }
+      const pin = prompt("Enter Seller Admin PIN to manage products:");
+      if (pin === ADMIN_PIN) {
+        isAdmin = true;
+        sessionStorage.setItem("FK_IS_ADMIN", "true");
+        updateHeaderUI();
+        renderProducts();
+        showToast("Seller Mode Unlocked! You can now add products.");
+      } else if (pin !== null) {
+        showToast("Invalid Seller PIN");
+      }
+    }
+
+    function saveNewProduct() {
+      if (!isAdmin) return;
+      const name = document.getElementById("newProdName").value.trim();
+      const category = document.getElementById("newProdCat").value;
+      const price = Number(document.getElementById("newProdPrice").value);
+      const mrp = Number(document.getElementById("newProdMrp").value) || Math.round(price * 1.25);
+      const icon = document.getElementById("newProdIcon").value.trim() || "📦";
+
+      if (!name || price <= 0) {
+        showToast("Enter valid product name and price");
+        return;
+      }
+
+      products.unshift({
+        id: Date.now(),
+        name,
+        category,
+        price,
+        mrp,
+        icon,
+        rating: "4.5",
+        reviews: "120"
+      });
+      saveState();
+      closeModal("addProductModal");
+      document.getElementById("newProdName").value = "";
+      document.getElementById("newProdPrice").value = "";
+      document.getElementById("newProdMrp").value = "";
+      renderProducts();
+      showToast(`${name} added to store!`);
+    }
+
+    function deleteProduct(id) {
+      if (!isAdmin) return;
+      products = products.filter((p) => p.id !== id);
+      saveState();
+      renderProducts();
+      showToast("Product removed");
+    }
+
+    /* Catalog */
     function selectCategory(cat, el) {
       selectedCategory = cat;
-      document.querySelectorAll(".fk-cat-item").forEach((item) => item.classList.remove("active"));
+      document.querySelectorAll(".fk-cat-item").forEach((c) => c.classList.remove("active"));
       if (el) el.classList.add("active");
       document.getElementById("sectionHeading").textContent = cat === "All" ? "Top Picks For You" : `${cat} Deals`;
       renderProducts();
@@ -642,98 +915,85 @@
 
     function resetFilters() {
       document.getElementById("searchInput").value = "";
-      const allBtn = document.querySelector('.fk-cat-item[data-cat="All"]');
-      selectCategory("All", allBtn);
-    }
-
-    function enrichProduct(p) {
-      const meta = UI_META[p.id] || {
-        category: "Electronics",
-        icon: "📦",
-        rating: "4.2",
-        reviews: "1,250",
-        mrp: Math.round(p.price * 1.3),
-        off: "23% off"
-      };
-      return { ...p, ...meta };
+      selectCategory("All", document.querySelector('.fk-cat-item[data-cat="All"]'));
     }
 
     function renderProducts() {
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const grid = document.getElementById("productGrid");
 
-      const filtered = allProducts
-        .map(enrichProduct)
-        .filter((item) => {
-          const matchesCat = selectedCategory === "All" || item.category === selectedCategory;
-          const matchesQuery = !query || item.name.toLowerCase().includes(query);
-          return matchesCat && matchesQuery;
-        });
+      const list = products.filter((p) => {
+        const matchCat = selectedCategory === "All" || p.category === selectedCategory;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="fk-empty">No matching products found.</div>`;
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="fk-empty">No products found.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered
-        .map(
-          (item) => `
-          <div class="fk-card">
-            <div>
-              <div class="fk-card-img">${item.icon}</div>
-              <div class="fk-card-title">${item.name}</div>
-              <div class="fk-rating-row">
-                <span class="fk-rating-pill">${item.rating} ★</span>
-                <span class="fk-rating-count">(${item.reviews})</span>
+      grid.innerHTML = list
+        .map((p) => {
+          const off = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+          return `
+            <div class="fk-card">
+              ${isAdmin ? `<button class="fk-del-prod" onclick="deleteProduct(${p.id})">Delete</button>` : ""}
+              <div>
+                <div class="fk-card-img">${p.icon}</div>
+                <div class="fk-card-title">${p.name}</div>
+                <div class="fk-rating-row">
+                  <span class="fk-rating-pill">${p.rating} ★</span>
+                  <span style="color:#878787;">(${p.reviews})</span>
+                </div>
+                <div class="fk-price-row">
+                  <span class="fk-price">₹${p.price.toLocaleString("en-IN")}</span>
+                  ${p.mrp > p.price ? `<span class="fk-mrp">₹${p.mrp.toLocaleString("en-IN")}</span>` : ""}
+                  ${off > 0 ? `<span class="fk-off">${off}% off</span>` : ""}
+                </div>
               </div>
-              <div class="fk-price-row">
-                <span class="fk-price">₹${item.price.toLocaleString("en-IN")}</span>
-                <span class="fk-mrp">₹${item.mrp.toLocaleString("en-IN")}</span>
-                <span class="fk-off">${item.off}</span>
-              </div>
+              <button class="fk-add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
             </div>
-            <button class="fk-add-btn" onclick="addToCart(${item.id})">Add to Cart</button>
-          </div>
-        `
-        )
+          `;
+        })
         .join("");
     }
 
-    function renderCart() {
-      document.getElementById("cartCount").textContent = cartItems.length;
-      document.getElementById("drawerCount").textContent = cartItems.length;
+    /* Cart & Demo Billing */
+    function updateCartBadge() {
+      const totalQty = cart.reduce((s, item) => s + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+      document.getElementById("drawerCount").textContent = totalQty;
+    }
 
-      const total = cartItems.reduce((sum, item) => sum + Number(item.price || 0), 0);
-      document.getElementById("cartTotal").textContent = `₹${total.toLocaleString("en-IN")}`;
-
-      const container = document.getElementById("cartItemsContainer");
-      if (cartItems.length === 0) {
-        container.innerHTML = `<div class="fk-empty">Your Flipkart cart is empty! Add items to get started.</div>`;
-        return;
+    function addToCart(productId) {
+      const prod = products.find((p) => p.id === productId);
+      if (!prod) return;
+      const existing = cart.find((c) => c.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...prod, qty: 1 });
       }
-
-      container.innerHTML = cartItems
-        .map(
-          (item, idx) => `
-          <div class="fk-cart-item">
-            <div>
-              <div class="fk-cart-item-name">${item.name}</div>
-              <div class="fk-cart-item-price">₹${Number(item.price).toLocaleString("en-IN")}</div>
-            </div>
-            <button class="fk-remove-btn" onclick="removeLocalItem(${idx})">Remove</button>
-          </div>
-        `
-        )
-        .join("");
+      saveState();
+      updateCartBadge();
+      showToast(`${prod.name} added to cart`);
     }
 
-    function removeLocalItem(index) {
-      cartItems.splice(index, 1);
-      renderCart();
-      showToast("Item removed from cart");
+    function changeQty(productId, delta) {
+      const item = cart.find((c) => c.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((c) => c.id !== productId);
+      }
+      saveState();
+      updateCartBadge();
+      renderCartDrawer();
     }
 
     function openCart() {
+      renderCartDrawer();
       document.getElementById("cartDrawer").classList.add("open");
     }
 
@@ -741,83 +1001,178 @@
       document.getElementById("cartDrawer").classList.remove("open");
     }
 
-    function closeCartOnBackdrop(e) {
-      if (e.target.id === "cartDrawer") closeCart();
-    }
-
-    async function addToCart(productId) {
-      try {
-        const res = await fetch(`${API_URL}/api/cart`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ productId })
-        });
-        if (!res.ok) throw new Error("Failed to add item");
-        const data = await res.json();
-        cartItems = data.cart || [];
-        renderCart();
-        showToast("Added to Cart");
-      } catch (err) {
-        const fallbackItem = allProducts.find((p) => p.id === productId);
-        if (fallbackItem) {
-          cartItems.push(fallbackItem);
-          renderCart();
-          showToast("Added to Cart (offline preview)");
-        } else {
-          showToast("Could not connect to backend API");
-        }
-      }
-    }
-
-    async function placeOrder() {
-      if (cartItems.length === 0) {
-        showToast("Cart is empty");
+    function renderCartDrawer() {
+      const body = document.getElementById("cartDrawerBody");
+      if (cart.length === 0) {
+        body.innerHTML = `<div class="fk-empty">Your Flipkart cart is empty!</div>`;
         return;
       }
-      try {
-        const res = await fetch(`${API_URL}/api/orders`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" }
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Order failed");
-        cartItems = [];
-        renderCart();
+
+      const mrpTotal = cart.reduce((s, i) => s + (i.mrp || i.price) * i.qty, 0);
+      const sellingTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const discount = Math.max(0, mrpTotal - sellingTotal);
+      const gstIncluded = Math.round(sellingTotal * 0.18);
+
+      body.innerHTML = `
+        ${cart
+          .map(
+            (i) => `
+          <div class="fk-cart-item">
+            <div>
+              <div style="font-weight:600;font-size:14px;">${i.icon} ${i.name}</div>
+              <div style="font-size:13px;color:#555;">₹${i.price.toLocaleString("en-IN")} × ${i.qty}</div>
+            </div>
+            <div class="fk-qty-box">
+              <button class="fk-qty-btn" onclick="changeQty(${i.id}, -1)">-</button>
+              <span style="font-weight:700;min-width:18px;text-align:center;">${i.qty}</span>
+              <button class="fk-qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+            </div>
+          </div>
+        `
+          )
+          .join("")}
+
+        <div class="fk-price-card">
+          <div style="font-weight:700;color:#555;margin-bottom:8px;">PRICE DETAILS</div>
+          <div class="fk-price-line"><span>Price (${cart.reduce((s, i) => s + i.qty, 0)} items)</span><span>₹${mrpTotal.toLocaleString("en-IN")}</span></div>
+          <div class="fk-price-line" style="color:#388e3c;"><span>Discount</span><span>− ₹${discount.toLocaleString("en-IN")}</span></div>
+          <div class="fk-price-line"><span>Delivery Charges</span><span style="color:#388e3c;">FREE</span></div>
+          <div class="fk-price-line" style="color:#666;font-size:12px;"><span>Included GST (18%)</span><span>₹${gstIncluded.toLocaleString("en-IN")}</span></div>
+          <div class="fk-price-line total"><span>Total Payable</span><span>₹${sellingTotal.toLocaleString("en-IN")}</span></div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="fk-demo-note"><strong>100% Demo Checkout:</strong> No real money will be deducted and no bank/card account is charged.</div>
+          <div class="fk-field">
+            <label>Delivery Address</label>
+            <textarea id="deliveryAddrInput" rows="2" placeholder="House No, Street, City, Pincode">Sector 62, Noida, UP - 201309</textarea>
+          </div>
+          <div class="fk-field">
+            <label>Payment Method (Demo)</label>
+            <select id="paymentMethodInput">
+              <option value="UPI (Demo — ₹0 Charged)">UPI (Demo — ₹0 Charged)</option>
+              <option value="Debit / Credit Card (Demo — ₹0 Charged)">Debit / Credit Card (Demo — ₹0 Charged)</option>
+              <option value="Cash on Delivery (Demo)">Cash on Delivery (Demo)</option>
+            </select>
+          </div>
+          <button class="fk-primary-btn" onclick="completeDemoOrder()">Confirm &amp; Generate Bill (₹${sellingTotal.toLocaleString("en-IN")})</button>
+        </div>
+      `;
+    }
+
+    function completeDemoOrder() {
+      if (!currentUser) {
         closeCart();
-        showToast(`Order #${data.order.id} placed! Total: ₹${data.order.total}`);
-      } catch (err) {
-        showToast(err.message || "Order failed");
-      }
-    }
-
-    async function initApp() {
-      updateApiLabel();
-      const statusEl = document.getElementById("connectionStatus");
-
-      try {
-        const [prodRes, cartRes] = await Promise.all([
-          fetch(`${API_URL}/api/products`),
-          fetch(`${API_URL}/api/cart`)
-        ]);
-        if (!prodRes.ok) throw new Error("Products fetch failed");
-        allProducts = await prodRes.json();
-        cartItems = cartRes.ok ? await cartRes.json() : [];
-        statusEl.textContent = `Connected: ${API_URL}`;
-      } catch (err) {
-        allProducts = [
-          { id: 1, name: "Wireless Earbuds", price: 1499 },
-          { id: 2, name: "Running Shoes", price: 2499 },
-          { id: 3, name: "Smart Watch", price: 3999 }
-        ];
-        statusEl.textContent = `Preview mode (Backend unreachable at ${API_URL})`;
+        openModal("loginModal");
+        showToast("Please login first to place your demo order");
+        return;
       }
 
-      renderProducts();
-      renderCart();
+      const address = document.getElementById("deliveryAddrInput").value.trim() || "India";
+      const paymentMethod = document.getElementById("paymentMethodInput").value;
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const gst = Math.round(total * 0.18);
+
+      const order = {
+        orderId: "FK" + Math.floor(100000 + Math.random() * 900000),
+        date: new Date().toLocaleString("en-IN"),
+        customerName: currentUser.name,
+        customerContact: currentUser.contact,
+        address,
+        paymentMethod,
+        items: [...cart],
+        total,
+        gst
+      };
+
+      orders.unshift(order);
+      cart = [];
+      saveState();
+      updateCartBadge();
+      closeCart();
+      showInvoice(order);
     }
 
-    initApp();
+    function showInvoice(order) {
+      const body = document.getElementById("invoiceModalBody");
+      body.innerHTML = `
+        <div class="fk-demo-note" style="background:#e8f5e9;border-color:#a5d6a7;color:#1b5e20;">
+          <strong>Demo Order Placed Successfully!</strong> No real money was deducted.
+        </div>
+        <div class="fk-invoice-box">
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:8px;margin-bottom:8px;">
+            <div>
+              <strong>TAX INVOICE (DEMO)</strong><br/>
+              <span style="color:#666;">Order ID: ${order.orderId}</span>
+            </div>
+            <div style="text-align:right;font-size:12px;">
+              <strong>Flipkart Demo Retail</strong><br/>
+              ${order.date}
+            </div>
+          </div>
+          <div style="margin-bottom:8px;">
+            <strong>Billed To:</strong> ${order.customerName} (${order.customerContact})<br/>
+            <strong>Address:</strong> ${order.address}<br/>
+            <strong>Payment:</strong> ${order.paymentMethod}
+          </div>
+          <table class="fk-invoice-table">
+            <thead>
+              <tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>
+            </thead>
+            <tbody>
+              ${order.items
+                .map(
+                  (i) => `
+                <tr>
+                  <td>${i.name}</td>
+                  <td>${i.qty}</td>
+                  <td>₹${i.price.toLocaleString("en-IN")}</td>
+                  <td>₹${(i.price * i.qty).toLocaleString("en-IN")}</td>
+                </tr>
+              `
+                )
+                .join("")}
+            </tbody>
+          </table>
+          <div style="text-align:right;margin-top:8px;">
+            <div style="font-size:12px;color:#666;">Included GST (18%): ₹${order.gst.toLocaleString("en-IN")}</div>
+            <div style="font-size:16px;font-weight:700;">Grand Total (Demo): ₹${order.total.toLocaleString("en-IN")}</div>
+          </div>
+        </div>
+        <button class="fk-secondary-btn" onclick="window.print()">Print / Save Bill as PDF</button>
+      `;
+      openModal("invoiceModal");
+    }
+
+    function openOrdersModal() {
+      const body = document.getElementById("ordersModalBody");
+      if (orders.length === 0) {
+        body.innerHTML = `<div class="fk-empty">No demo orders placed yet.</div>`;
+      } else {
+        body.innerHTML = orders
+          .map(
+            (o, idx) => `
+          <div style="border:1px solid #e0e0e0;padding:12px;border-radius:2px;margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;font-weight:700;">
+              <span>${o.orderId}</span>
+              <span>₹${o.total.toLocaleString("en-IN")}</span>
+            </div>
+            <div style="font-size:12px;color:#666;margin:4px 0;">${o.date} • ${o.paymentMethod}</div>
+            <div style="font-size:13px;margin-bottom:8px;">${o.items.map((i) => `${i.name} (×${i.qty})`).join(", ")}</div>
+            <button class="fk-secondary-btn" style="margin-top:0;" onclick='showInvoice(orders[${idx}])'>View Tax Invoice (Bill)</button>
+          </div>
+        `
+          )
+          .join("");
+      }
+      openModal("ordersModal");
+    }
+
+    updateHeaderUI();
+    updateCartBadge();
+    renderProducts();
   </script>
 </body>
 </html>
-'@ | Out-File -FilePath frontend\index.html -Encoding utf8
+'@
+[System.IO.File]::WriteAllText("$PWD\frontend\index.html", $htmlContent, [System.Text.UTF8Encoding]::new($false))
